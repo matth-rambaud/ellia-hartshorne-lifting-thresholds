@@ -7,6 +7,8 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace HartshorneC
 
+attribute [-instance] CategoryTheory.catToReflQuiver
+
 /-- Every smooth space curve over the field of two elements admits a smooth
 embedded lift of relative dimension one modulo four. -/
 theorem smooth_lift_mod_four {C : Scheme} (i : C ⟶ P3 (.of (ZMod 2)))

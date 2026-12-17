@@ -4,12 +4,35 @@ Matthieu Rambaud (heavily AI-assisted) · 17 December 2026
 
 [Paper (PDF)](https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/pdf/embedded_lift_modp2.pdf) · [LaTeX source](https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/pdf/embedded_lift_modp2.tex) · [Lean statements](Challenge.lean) · [Proofs](Solution.lean)
 
-## Corollary 2 · Exact lengths over the prime fields
+## Corollary 2. Exact lengths over the prime fields
 
-- Every smooth closed curve in $\mathbf P^3_{\mathbf F_2}$ has a smooth embedded lift of relative dimension one modulo four. This includes disconnected curves and curves contained in a plane. The Lean declaration is `HartshorneC.smooth_lift_mod_four`.
-- For each prime $p$, there is a nonempty smooth geometrically integral curve $C\subset\mathbf P^3_{\mathbf F_p}$ whose embedding admits a flat lift over $W_n(\mathbf F_p)=\mathbf Z/p^n\mathbf Z$ exactly for $1\le n\le 2$ if $p=2$, and exactly for $n=1$ if $p$ is odd. The same embedded curve works for every positive length at that prime. The Lean declaration is `HartshorneC.finite_witt_lengths`.
+Every smooth closed curve in $\mathbf P^3_{\mathbf F_2}$ lifts smoothly in $\mathbf P^3_{\mathbf Z/4\mathbf Z}$.
 
-The Cartesian square in each statement recovers the original closed immersion by base change. Both declarations quantify over the indicated reduction maps as ring homomorphisms. The two declarations in [Solution.lean](Solution.lean) are the targets of [comparator.json](comparator.json).
+Fix a prime $p$. There exists a nonempty smooth geometrically integral curve $C_p\subset\mathbf P^3_{\mathbf F_p}$ such that, for every integer $n\ge 1$,
+
+$$
+C_p\text{ admits a flat embedded lift in }\mathbf P^3_{\mathbf Z/p^n\mathbf Z}
+\quad\Longleftrightarrow\quad n\le b(p),
+\qquad
+b(p)=\begin{cases}
+1 & p\text{ odd},\\
+2 & p=2.
+\end{cases}
+$$
+
+In particular, the first failure of lifting depends on the prime.
+
+- **For every odd prime $p$**, there exists such a curve over $\mathbf F_p$ with **no flat embedded lift modulo $p^2$**. It has no lift modulo $p^n$ for any $n\ge 2$.
+- **Over $\mathbf F_2$**, there exists such a curve that lifts smoothly modulo four and has **no flat embedded lift modulo eight**. It has no lift modulo $2^n$ for any $n\ge 3$.
+
+Here $W_n(\mathbf F_p)=\mathbf Z/p^n\mathbf Z$. Length one is the given embedding. For each prime the same $C_p$ works for all positive lengths.
+
+### The two Lean declarations
+
+- `HartshorneC.smooth_lift_mod_four` proves the first sentence for every closed immersion of a smooth curve of relative dimension one. The lift is smooth of relative dimension one. Disconnected curves and curves contained in a plane are included.
+- `HartshorneC.finite_witt_lengths` proves the displayed equivalence. The prime is arbitrary, the curve and embedding may depend on the prime, and the length is quantified after both have been chosen.
+
+In both declarations the special fibre recovers the given closed immersion by a Cartesian square for every indicated reduction map. [Solution.lean](Solution.lean) proves both declarations selected by [comparator.json](comparator.json).
 
 ## How this relates to Conjecture C
 
@@ -30,7 +53,7 @@ The two selected Lean declarations cover Corollary 2. The paper also treats perf
 
 For odd primes, the paper uses a K3 surface and Bragg’s theorem to obtain an obstructed line bundle. Lean obtains its obstructed line bundle from the Frobenius graph on a product of elliptic curves. Both arguments use a projection and a splitting to transfer the obstruction to a space curve. In Lean, [OddPrimeSquare](HartshorneC/OddPrimeSquare.lean) supplies a smooth integral example over the prime field. The geometric integrality argument uses a high-degree smooth containing surface, constructs a smooth geometrically integral representative of a high hyperplane twist, and transfers any lift of that representative back to a lift of the original curve. [GeoPrimeSquare](HartshorneC/GeoPrimeSquare.lean) establishes the resulting obstruction modulo $p^2$.
 
-Length one is the given embedding. Base change carries any flat embedded lift to every smaller positive length. The obstructions at length two for odd primes and at length three for $p=2$ therefore yield the exact bounds.
+Base change carries any flat embedded lift to every smaller positive length. The obstructions at length two for odd primes and at length three for $p=2$ therefore yield the exact bounds.
 
 ## Reproducing the proof
 

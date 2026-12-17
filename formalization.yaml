@@ -3,11 +3,14 @@ version: v0.4
 project:
   name: "Embedded lifting of smooth space curves over finite Witt rings"
   description: >-
-    Every smooth space curve over the field of two elements has a smooth
-    embedded lift modulo four. For each prime p there exists a nonempty
-    smooth geometrically integral curve in projective three-space over the
-    prime field with flat embedded lifts over the finite Witt rings exactly
-    through length two at p = 2 and length one at odd primes.
+    Every smooth closed curve in projective three-space over F₂ lifts
+    smoothly in projective three-space over ℤ/4ℤ. Fix a prime p. There
+    exists a nonempty smooth geometrically integral curve C in projective
+    three-space over F_p such that, for every integer n ≥ 1, C admits a
+    flat embedded lift modulo pⁿ if and only if n ≤ b(p), where b(p) = 1
+    for odd p and b(2) = 2. Thus for each odd prime p there is such a
+    curve with no flat embedded lift modulo p². Over F₂ there is such a
+    curve that lifts modulo four but has no flat embedded lift modulo eight.
   authors: [Matthieu Rambaud]
   responsible_maintainers: [Matthieu Rambaud]
   license: Apache-2.0
@@ -62,12 +65,16 @@ related_formalizations:
 
 status:
   scope: >-
-    The two selected declarations formalize Corollary 2. The special fibre
-    is the given closed immersion in projective three-space, specified by a
-    Cartesian square. The universal smooth lift modulo four allows
-    disconnected and degenerate curves. The exact length assertion gives one
-    nonempty smooth geometrically integral curve per prime. Its threshold
-    holds for every positive length and every indicated reduction map.
+    Corollary 2 concerns the rings W_n(F_p) = ℤ/pⁿℤ. The first declaration
+    gives a smooth embedded lift of relative dimension one modulo four for
+    every smooth closed curve in projective three-space over F₂, including
+    disconnected curves and plane curves. The second declaration quantifies
+    first over primes p, then chooses a nonempty smooth geometrically
+    integral curve and its embedding over F_p, then quantifies over all
+    positive lengths n and all reduction maps. Length one is the given
+    embedding. For the chosen curve the first failure occurs modulo p²
+    for each odd prime p and modulo eight for p = 2. In both declarations
+    a Cartesian square recovers the specified embedded special fibre.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
@@ -107,12 +114,17 @@ review:
 alignment:
   namespace: HartshorneC
   statements:
-    - source: "Corollary 2, smooth embedded lifting modulo four"
+    - source: "Corollary 2, first sentence on smooth embedded lifting modulo four"
       lean: HartshorneC.smooth_lift_mod_four
       module: Solution
       status: proved
-    - source: "Corollary 2, exact lengths over the prime fields"
+      note: "Every smooth closed curve over F₂ in projective three-space lifts smoothly modulo four."
+    - source: "Corollary 2, equivalence for every positive length"
       lean: HartshorneC.finite_witt_lengths
       module: Solution
       status: proved
-      note: "The same embedded curve works for all positive lengths at each prime."
+      note: >-
+        For each prime p a single embedded curve C over F_p works for all n ≥ 1.
+        For odd p it admits no flat embedded lift modulo p² or any higher power.
+        For p = 2 it lifts modulo four and admits no flat embedded lift modulo
+        eight or any higher power of two.

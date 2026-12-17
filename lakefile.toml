@@ -14,7 +14,7 @@ rev = "0fda22615cc667db43a1f335ab21abba659c976e"
 
 [[lean_lib]]
 name = "HartshorneC"
-globs = ["HartshorneC"]
+globs = ["HartshorneC.+", "HartshorneC"]
 
 [[lean_lib]]
 name = "Challenge"

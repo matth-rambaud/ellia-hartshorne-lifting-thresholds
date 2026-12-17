@@ -1,5 +1,6 @@
 module
 
+public import StacksFrontier.AlgebraicGeometry.Modules.InvertibleStalkFree
 public import HartshorneC.FullPrimeCurveDiscrete
 public import StacksFrontier.AlgebraicGeometry.Chow.MeromorphicSectionPullback
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Support.TestModuleStalk

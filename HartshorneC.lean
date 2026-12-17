@@ -1,3 +1,4 @@
 module
 
-public import HartshorneC.ThresholdBundle
+public import HartshorneC.GeoPrimeSquare
+public import HartshorneC.SmoothFour

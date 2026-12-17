@@ -1,7 +1,7 @@
 module
 
 public import HartshorneC.FullPrimeCurveConnected
-public import HartshorneC.PinchCurveBertini
+public import StacksFrontier.AlgebraicGeometry.Divisors.RegularSectionIntegral
 
 /-! From a smooth section to the prime-field finite-order counterexample. -/
 

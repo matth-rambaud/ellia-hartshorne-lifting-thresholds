@@ -3,7 +3,10 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import HartshorneC.IncidenceLegendre
 public import StacksFrontier.AlgebraicGeometry.Curves.GenusOne.Basic
-public import StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.SmoothCurveDifferentials
+public import HartshorneC.DivisorWittSerre
+public import StacksFrontier.AlgebraicGeometry.Duality.ProperOverField.DualizingComplex
+public import StacksFrontier.AlgebraicGeometry.Variety.EulerChar.CohomologyLinear
+public import StacksFrontier.AlgebraicGeometry.EulerCharIso.Basic
 
 /-!
 # Global relative differentials on the special fibre
@@ -36,12 +39,24 @@ theorem finrank_cohomology_differentials (hΔ : IsUnit (C).Δ) :
     Module.finrank k (cohomologyOverField k f Ω 0) = 1 := by
   let : IsProper f := isProper_projectionOf C
   let : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_projectionOf C hΔ
-  let : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have h0 := finrank_structureSheafCohomology_projectionOf_zero C
-  let : IsCurve k f := GenusOne.isCurve f h0
-  let : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (f).appTop) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (GenusOne.bijective_globalSectionsHom f h0)
-  rw [finrank_cohomologyOverField_zero_relativeDifferentials_eq_genus f, genus_projectionOf]
+  let : IsCurve k f := GenusOne.isCurve f (finrank_structureSheafCohomology_projectionOf_zero C)
+  have hdim : topologicalKrullDim (projOf C) = 1 :=
+    ‹IsCurve k f›.topologicalKrullDim_eq_one
+  have hn : ENat.toNat ((topologicalKrullDim (projOf C)).getD 0) = 1 := by rw [hdim]; rfl
+  let : (structureSheafModule (projOf C)).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit (projOf C)
+  let : (structureSheafModule (projOf C)).IsCoherent :=
+    Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
+  let : FiniteDimensional k (cohomologyOverField k f (structureSheafModule (projOf C)) 1) :=
+    finiteDimensional_cohomologyOverField_of_isProper k f _ 1
+  let := Scheme.linearOver f
+  have hs := (Stacks.Duality.dualizingModuleHomEquivOfIsProper f
+    (structureSheafModule (projOf C))).finrank_eq
+  rw [hn, Subspace.dual_finrank_eq] at hs
+  rw [← finrank_cohomologyOverField_eq_of_iso k f (WittCurve.smoothCurveDualizingIso f) 0,
+    ← (unitHomLinearEquivCohomologyZero k f (Stacks.Duality.dualizingModule f)).finrank_eq,
+    hs, ← (structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
+  exact genus_projectionOf C
 
 /-- Every global regular differential on the smooth Legendre cubic over a
 field is a scalar multiple of any fixed nonzero global differential. -/

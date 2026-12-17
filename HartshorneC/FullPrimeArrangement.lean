@@ -70,7 +70,7 @@ theorem exists_prime_counterexample_of_cartierBertini (p : ℕ) [Fact p.Prime]
   have : GeometricallyIntegral (surfaceMap q) := geometricallyIntegral_smooth_projectiveHypersurface q hq
   let M := differenceTwist A B
   have : Stacks.Ample.IsInvertibleModule (projectiveHypersurface q) M :=
-    isInvertibleModule_differenceTwist A B hA hB
+    curveDifferenceTwist_isInvertible A B
   have hbase := hg.paste_vert (isPullback_projModelToSpec _ _ 3 (PrimePlane.primeMap p)).flip
   have : Flat g := MorphismProperty.of_isPullback (P := @Flat) hbase.flip
     (flat_specMap_fieldExtension (PrimePlane.primeMap p))

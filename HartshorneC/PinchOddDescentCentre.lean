@@ -3,7 +3,9 @@ module
 public import HartshorneC.PinchOddDescentProjectionChart
 public import StacksFrontier.AlgebraicGeometry.Variety.Projective.AvoidingLinesOfClosedSubset
 public import StacksFrontier.AlgebraicGeometry.Variety.Projective.GenericProjection
-public import StacksFrontier.AlgebraicGeometry.Variety.CohenMacaulayDepthDimensionBound
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.Trdeg
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.Formula
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.NonemptyOpen
 public import StacksFrontier.AlgebraicGeometry.CodimensionOneDivisor.Basic
 import Mathlib.Tactic.FinCases
 
@@ -11,7 +13,6 @@ import Mathlib.Tactic.FinCases
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry.ProjectiveSpaceOfModule
-open Stacks.Algebraization (ringKrullDim_stalk_add_dimClosureAt)
 open Stacks.AlgebraicGeometry.CodimensionOneDivisor (ringKrullDim_stalk_eq_codimension_closureSingleton)
 
 namespace HartshorneC.OddGrid
@@ -51,7 +52,11 @@ theorem exists_line_projection_center
     obtain ⟨z, rfl⟩ := hx
     have hcl := (topologicalKrullDim_closure_singleton_image_le k i (i ≫ s) s rfl z).trans
       (Topology.IsInducing.subtypeVal.topologicalKrullDim_le.trans hdim)
-    have hs := ringKrullDim_stalk_add_dimClosureAt k Y s (i z)
+    have hs : ringKrullDim (Y.presheaf.stalk (i z)) +
+        topologicalKrullDim (closure ({i z} : Set Y)) = topologicalKrullDim Y := by
+      rw [topologicalKrullDim_closure_singleton_eq_trdeg k Y s (i z), add_comm,
+        topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k Y s (i z),
+        topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Y s (i z)]
     rw [hY, ringKrullDim_stalk_eq_codimension_closureSingleton] at hs
     by_contra! hlt
     obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp (ne_top_of_lt hlt)

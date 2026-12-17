@@ -1,16 +1,13 @@
 version: v0.4
 
 project:
-  name: "Embedded lifting thresholds for smooth space curves"
+  name: "Embedded lifting of smooth space curves over finite Witt rings"
   description: >-
-    For every odd prime p there exists a smooth geometrically integral
-    curve in projective three-space over the prime field with no flat
-    embedded lift modulo p squared. Over the field of two elements every
-    smooth space curve lifts smoothly modulo four, yet some smooth
-    geometrically integral space curve has no flat embedded lift modulo
-    eight. The odd-prime proof transfers the obstruction from an integral
-    example to a geometrically integral curve on a high-degree smooth
-    containing surface constructed over the prime field.
+    Every smooth space curve over the field of two elements has a smooth
+    embedded lift modulo four. For each prime p there exists a nonempty
+    smooth geometrically integral curve in projective three-space over the
+    prime field with flat embedded lifts over the finite Witt rings exactly
+    through length two at p = 2 and length one at odd primes.
   authors: [Matthieu Rambaud]
   responsible_maintainers: [Matthieu Rambaud]
   license: Apache-2.0
@@ -20,26 +17,33 @@ classification:
   msc2020: [14H50, 14D15]
 
 sources:
-  - title: "The first Witt lifting of smooth space curves"
+  - title: "Embedded lifting of smooth space curves over finite Witt rings"
+    authors: [Matthieu Rambaud]
     type: other
-    location: "Project manuscript of 16 December 2026, prime-field cases of the main theorem and the characteristic-two threshold"
+    id: "https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/pdf/embedded_lift_modp2.pdf"
+    location: "17 December 2026, Corollary 2 (Exact lengths over the prime fields)"
+    relationship: formalizes
+    note: >-
+      The odd-prime argument in the paper uses a K3 surface and Bragg's theorem.
+      Lean obtains the obstructed line bundle from a Frobenius graph on a
+      product of elliptic curves. Both proofs use a projection and a splitting.
+  - title: "Smooth space curves with no embedded lifting to characteristic zero"
+    authors: [Matthieu Rambaud]
+    type: other
+    id: "https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/blob/78409bd6748f5294c13b2ba642c93fecb261bd3c/pdf/ellia_hartshorne_C.pdf"
+    location: "16 December 2026, Theorem 1, Corollary 2 and sections 3–4"
     relationship: adapts
     note: >-
-      The odd-prime proof uses a Frobenius graph on a product of elliptic
-      curves and a finite projection. The geometric integrality argument uses
-      interpolation and rank bounds to construct a smooth containing surface.
-  - title: "Smooth space curves with no embedded lifting to characteristic zero"
-    type: other
-    location: "Project manuscript of 16 December 2026, recovery of incidences from divisor classes"
-    relationship: adapts
-    note: "The finite-order obstruction for the example modulo eight uses the incidence construction."
+      The companion paper already gives prime-field examples in every
+      positive characteristic with an obstruction to embedded lifting to
+      characteristic zero. Its finite-order incidence calculation gives
+      the obstruction modulo eight on its characteristic-two example.
   - title: "Smooth specializations of space curves: questions and examples"
     authors: [Philippe Ellia, Robin Hartshorne]
     type: paper
     id: "https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75"
     location: "Commutative Algebra and Algebraic Geometry, vol. 206 (1999), pp. 53–79, Conjecture C"
     relationship: background
-    note: "The characteristic-zero question motivates these finite-order results."
   - title: "The Stacks Project"
     authors: [The Stacks Project Authors]
     type: other
@@ -47,28 +51,35 @@ sources:
     relationship: background
 
 related_formalizations:
-  - id: "https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/tree/936a67c5eff512d7df4f048bca142aa36345af0e"
+  - id: "https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/tree/78409bd6748f5294c13b2ba642c93fecb261bd3c"
     relationship: builds-on
     note: >-
-      The two-divisor argument for the example modulo eight shares code with
-      this earlier formalization. The universal positive result modulo four
-      and the odd-prime square obstruction are separate finite-order results.
+      The modulo-eight obstruction uses the prime-field incidence example
+      of the companion formalization and its finite-order calculation.
   - id: "https://github.com/AxiomMath/Stacks/tree/0fda22615cc667db43a1f335ab21abba659c976e"
     relationship: builds-on
     note: "The pinned Stacks library supplies scheme theory, cohomology and duality."
 
 status:
   scope: >-
-    The special fibre is the original closed immersion in projective
-    three-space, recovered by a Cartesian square. Both examples are
-    nonempty. The positive assertion allows disconnected and degenerate
-    curves. Reduction maps are quantified universally.
+    The two selected declarations formalize Corollary 2. The special fibre
+    is the given closed immersion in projective three-space, specified by a
+    Cartesian square. The universal smooth lift modulo four allows
+    disconnected and degenerate curves. The exact length assertion gives one
+    nonempty smooth geometrically integral curve per prime. Its threshold
+    holds for every positive length and every indicated reduction map.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
   main_results:
-    - declaration: HartshorneC.embedded_lifting_thresholds
-      file: HartshorneC/ThresholdBundle.lean
+    - declaration: HartshorneC.smooth_lift_mod_four
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: HartshorneC.finite_witt_lengths
+      file: Solution.lean
       sorry_count: 0
       axioms: [propext, Quot.sound, Classical.choice]
       comparator_config: comparator.json
@@ -89,24 +100,19 @@ automation:
 review:
   status: agent-reviewed
   notes: >-
-    A separate agent checked the quantifiers, projective ambient spaces,
+    Agent review checked the quantifiers, projective ambient spaces,
     special-fibre squares, relative dimension and geometric integrality
-    against the requested prime-field statements. Human peer review and
-    registry acceptance are not claimed.
-
-fidelity:
-  divergences: >-
-    The comparison concerns the prime fields and the specified residue
-    rings. The manuscript also treats all perfect fields in characteristic
-    two and a stronger odd-prime obstruction after residue-field extension.
-    Neither assertion is part of this comparison. The selected statement
-    makes no assertion about arbitrary ramification in characteristic zero.
+    against Corollary 2.
 
 alignment:
   namespace: HartshorneC
   statements:
-    - source: "First Witt lifting over the prime fields and the threshold modulo eight"
-      lean: HartshorneC.embedded_lifting_thresholds
-      module: HartshorneC.ThresholdBundle
+    - source: "Corollary 2, smooth embedded lifting modulo four"
+      lean: HartshorneC.smooth_lift_mod_four
+      module: Solution
       status: proved
-      note: "The same characteristic-two example lifts smoothly modulo four."
+    - source: "Corollary 2, exact lengths over the prime fields"
+      lean: HartshorneC.finite_witt_lengths
+      module: Solution
+      status: proved
+      note: "The same embedded curve works for all positive lengths at each prime."

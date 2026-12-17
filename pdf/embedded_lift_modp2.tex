@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Matthieu Rambaud},pdftitle={Embedded lifting of smooth space curves over finite Witt rings}}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{tikz-cd}
+\newcommand{\cC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\At}{\operatorname{At}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{1.2em}
+\title{Embedded lifting of smooth space curves over finite Witt rings}
+\author{Matthieu Rambaud (heavily AI-assisted)}
+\date{17 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE Embedded lifting of smooth space curves\\[3pt]over finite Witt rings\par}
+\medskip
+{\large The first obstruction occurs modulo $p^2$ for odd $p$ and modulo $8$ for $p=2$\par}
+\smallskip
+Matthieu Rambaud (heavily AI-assisted)\par
+\smallskip
+17 December 2026
+\end{center}
+
+\section{How far does the embedding lift?}
+\subsection{From characteristic zero to finite length}
+The companion paper \cite[Theorem~1 and Corollary~2]{incidence} proves
+Conjecture~C of Ellia and Hartshorne \cite[p.~75]{EH}. For each prime
+$p$ it already gives a smooth geometrically integral curve in
+$\PP^3_{\F_p}$ whose embedding does not lift to characteristic zero,
+even after residue field extension and with arbitrary ramification.
+
+Here we ask at which \emph{finite length} lifting can first fail.
+For a perfect field $k$ of characteristic $p$, let $W_n(k)$ be the ring
+of $p$-typical Witt vectors of length $n$. In particular
+$W_n(\F_p)=\Z/p^n\Z$. An embedded lift of $i:C\hookrightarrow\PP^3_k$
+over a local Artinian ring $A$ with residue field $k$ is a flat closed
+subscheme $\cC\subset\PP^3_A$ with special fibre $i$. Thus the square
+\[
+\begin{tikzcd}
+ C \arrow[r,hook,"i"] \arrow[d] & \PP^3_k \arrow[d] \\
+ \cC \arrow[r,hook] & \PP^3_A
+\end{tikzcd}
+\]
+is Cartesian. For smooth $C$ of pure dimension one, the lift is smooth
+of relative dimension one by the fibre criterion. The embedding on the special fibre is fixed. The abstract lift may vary.
+For $k=\F_p$ and $n\ge1$, the reduction $\Z/p^n\Z\to\F_p$ is the
+unique unital ring map between these rings.
+
+\subsection{The first Witt step}
+\begin{theorem}\label{main}
+\leavevmode
+\begin{enumerate}
+\item Every smooth closed curve in $\PP^3_k$ over a perfect field $k$
+of characteristic two has an embedded lift over $W_2(k)$.
+\item For each odd prime $p$ there is a smooth geometrically integral
+curve $C\subset\PP^3_{\F_p}$ such that $C_{\overline{\F}_p}$ has no
+embedded lift over $W_2(\overline{\F}_p)$.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+The first assertion includes disconnected curves and curves contained
+in a plane. In the second assertion, extension of scalars would carry
+a lift modulo $p^2$ to the forbidden Witt lift.
+
+\begin{corollary}[Exact lengths over the prime fields]\label{lengths}
+Every smooth closed curve in $\PP^3_{\F_2}$ lifts smoothly in $\PP^3_{\Z/4\Z}$.
+For each prime $p$ there is a nonempty smooth geometrically integral curve
+$C\subset\PP^3_{\F_p}$ such that, for every $n\ge1$,
+\[
+ C\text{ lifts in }\PP^3_{\Z/p^n\Z}
+ \quad\Longleftrightarrow\quad
+ n\le b(p),\qquad
+ b(p)=\begin{cases}1& p\text{ odd},\\2& p=2.\end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Reduction carries a lift of length $n$ to every shorter positive length.
+Length one is the given embedding. For odd $p$, \Cref{main}(2) excludes
+length two. For $p=2$, \Cref{main}(1) gives length two for every curve,
+and \Cref{sharp} below excludes length three for the incidence example
+of \cite[\S4]{incidence}.
+\end{proof}
+
+\subsection{Comparison with Theorem 1 of the companion paper}
+\paragraph{What follows formally.}
+Let $H$ be the Hilbert scheme over $\Z_{(p)}$ for the Hilbert
+polynomial of a prime-field curve $C$ and put $x=[C]$. If
+$x\notin\overline{|H_{\mathbf Q}|}$ as in \cite[Theorem~1]{incidence},
+choose an affine neighborhood $\operatorname{Spec}A$ of $x$ disjoint
+from the generic fibre. Then $A[1/p]=0$, so $p^m=0$ in $A$ for some
+$m$. The classifying map of any lift over a local Artinian ring
+with special point $x$ factors through this neighborhood. Thus
+there is no lift over $\Z/p^{m+1}\Z$, or even over $R/(\pi^{me+1})$
+for a mixed-characteristic discrete valuation ring $R$ with
+uniformizer $\pi$ and $e=v_\pi(p)$. The theorem alone gives no value
+of $m$. Indeed, the characteristic-two example lifts modulo
+four by \Cref{main}(1).
+
+\paragraph{What reduction can detect.}
+Failure modulo $p^2$ rules out a lift over $\Z_p$ by reduction.
+For $e\ge2$, however, $R/(\pi^2)$ is an $\F_p$-algebra, so every
+prime-field curve lifts there by base change. The elementary equation
+$x^2=p$ illustrates the issue. Its special solution $x=0$ lifts to
+$\Z_p[\sqrt p]$, but any lift of zero modulo $p^2$ has square zero.
+This example concerns a parameter scheme. It explains why one cannot
+deduce the arbitrary-ramification assertion by reduction alone.
+
+\paragraph{Which examples and arguments are shared.}
+Write $U_p$ for the curve of \cite[Theorem~1]{incidence}.
+The incidence calculation in its \emph{proof} excludes lifts of
+$U_p$ over $R/(\pi^{2e+1})$ (Appendix~\ref{app:incidence}).
+For $p=2$ we determine the exact bound for that very curve by adding
+a universal lifting argument independent of incidences (\Cref{sharp}).
+For odd $p$ and $e=1$ it excludes length three.
+We obtain failure at length two by a separate construction in
+\Cref{sec:odd,sec:prime}. We leave open here whether $U_p$ itself
+lifts modulo $p^2$ for odd $p$. Finally \Cref{both} strengthens the
+existence assertion of \cite[Theorem~1]{incidence} in odd characteristic
+by imposing both obstructions on one new curve.
+
+\subsection{Proof and formalization}
+In characteristic two, the four projective coordinates and a dual
+normal section give two pairs of rows. Their complementary minors
+produce a quadratic differential. Taking local square roots gives
+a primitive for every Serre dual pairing with the obstruction
+(\Cref{sec:two}).
+
+For odd $p$ we start with a surface and a divisor that cannot lift
+together over $W_2$. The divisor line bundle has a connection. We choose a
+projection and prescribe first jets so that the normal map splits.
+The obstruction on the surface then survives in projective space
+(\Cref{sec:odd}). The passage to a geometrically integral curve over
+$\F_p$ must preserve this particular obstruction at length two.
+\Cref{sec:prime} gives a transfer argument that works at every finite
+length.
+
+Both statements of \Cref{lengths} are formalized in
+\href{https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/Solution.lean}{\texttt{Solution.lean}}
+in the namespace \texttt{HartshorneC}. The first is
+\texttt{smooth\_lift\_mod\_four}. The second is
+\texttt{finite\_witt\_lengths}. For the odd-prime obstruction,
+\Cref{sec:odd} uses a K3 surface, while the Lean proof uses the graph
+of Frobenius on a product of elliptic curves. Both use a projection
+and a splitting. The perfect-field assertion in characteristic two
+and the obstruction after extension to $\overline{\F}_p$ in odd
+characteristic are additional conclusions of \Cref{main}.
+
+\section{Vanishing of the obstruction in characteristic two}\label{sec:two}
+Let $i:C\hookrightarrow\PP^3_k$ be as in \Cref{main}(1). Put
+$L=i^*\OO(1)$, $N=N_{C/\PP^3}$ and $\omega=\Omega^1_{C/k}$.
+Fix the four homogeneous coordinates once and for all, and let
+$s_0,\ldots,s_3$ be their restrictions to $C$.
+
+\subsection{The class and its dual tests}
+Lift the abstract curve and its line bundle to $W_2(k)$
+as in Appendix~\ref{app:normal}.
+
+Choose an affine open covering with \'etale parameters $z$ and frames
+$\ell$ of $L$, and lift those functions and frames locally. We may
+refine the covering as needed. Local lifts of the four sections give,
+by taking their differences on overlaps and dividing by $2$, a cocycle
+in $L^{\oplus4}$. Let $\xi\in H^1(N)$ be its image under the Euler
+and normal maps
+\[
+ L^{\oplus4}\longrightarrow i^*T_{\PP^3}\longrightarrow N .
+\]
+By Appendix~\ref{app:normal}, it suffices to show $\xi=0$.
+
+Take $t\in H^0(C,N^\vee\otimes\omega)$. In the dual Euler sequence,
+write the corresponding four entries as $g_i\,\dd z/\ell$ and write
+$s_i=f_i\ell$. Put $D=\dd/\dd z$. The conormal and Euler conditions
+are precisely
+\begin{equation}\label{ann}
+ f\cdot g=0,\qquad Df\cdot g=0.
+\end{equation}
+The dot denotes the sum of corresponding products. Contracting the
+original section differences with the four entries of $t$ gives the
+pairing cocycle in $\omega$.
+
+\subsection{A square decomposition}
+On a parameter open, $D^2=0$ and $\ker D$ consists of squares
+(Appendix~\ref{app:square}). Write
+
+\begin{equation}\label{ab}
+ f_i=a_i^2+z b_i^2,\qquad h_z=\sum_i g_i a_i b_i.
+\end{equation}
+
+\begin{lemma}\label{quadratic}
+For each $t$ there is a quadratic differential on $C$ with local
+coefficient $q_z$ in the frame $(\dd z)^{\otimes2}$ such that
+$D q_z=h_z^2$.
+\end{lemma}
+\begin{proof}
+Differentiating \eqref{ann} and using $D^2 f=0$ shows that both
+$g,Dg$ annihilate the rows $f,Df$. Define
+\[
+ P_{ij}=f_i Df_j+f_j Df_i,\qquad
+ R_{ij}=g_i Dg_j+g_j Dg_i .
+\]
+The two rows $f,Df$ have rank two everywhere, by base point freeness
+and immersion. Their annihilator is a rank-two subbundle of a trivial
+bundle of rank four. Its exterior square is generated locally by the
+complementary minors of the two rows. Consequently there is a unique
+regular function $\rho$ satisfying
+\begin{equation}\label{minors}
+ R_{ij}=\rho P_{kl}\qquad
+ \text{if }\{i,j,k,l\}=\{0,1,2,3\}.
+\end{equation}
+All signs agree in characteristic two. One can compute $\rho$ by
+using any unit minor $P_{kl}$, including where $g,Dg$ are dependent.
+Both sets of minors have zero derivative, hence $D\rho=0$.
+
+Set
+\begin{equation}\label{q}
+ q_z=\sum_{i<j} f_i g_i f_j g_j+\rho f_0 f_1 f_2 f_3.
+\end{equation}
+For an overlapping chart with parameter $Z$ and frame
+$\bar\ell=\lambda\ell$, put $J=DZ$. Bars on functions denote the
+new chart. Then $\bar f=f/\lambda$, $\bar g=\lambda g/J$, and
+differentiation in the new parameter is $J^{-1}D$. Thus
+\[
+ \bar P=P/(\lambda^2J),\qquad \bar R=\lambda^2 R/J^3,\qquad
+ \bar\rho=\lambda^4\rho/J^2 .
+\]
+It follows that $q_z=J^2 q_Z$, the required transition rule. This
+uses only changes of parameter and frame on $C$.
+
+To compute the derivative put $u_i=f_i g_i$. Since $\sum u_i=0$,
+\[
+ D\sum_{i<j}u_i u_j=\sum_i u_i Du_i
+ =\sum_i g_i^2 f_i Df_i+\sum_i f_i^2g_i Dg_i .
+\]
+Expanding $(f\cdot g)(f\cdot Dg)=0$ yields
+\[
+ \sum_i f_i^2 g_i Dg_i
+ =\sum_{i<j} f_i f_j R_{ij}
+ =\rho D(f_0f_1f_2f_3).
+\]
+Indeed by \eqref{minors} each product $(Df_l)\prod_{i\ne l}f_i$
+occurs three times in the sum after factoring out $\rho$, and $3=1$
+in $k$. Thus the second term cancels the derivative of the last term
+in \eqref{q}. Using \eqref{ab} and \eqref{ann} now gives
+\[
+ D q_z=\sum_i g_i^2 f_i Df_i
+       =h_z^2+z\left(\sum_i g_i Df_i\right)^2=h_z^2 .
+\]
+\end{proof}
+
+\subsection{The change of parameter}
+There is a unique regular $A_z$ with
+\begin{equation}\label{qroot}
+ q_z=A_z^2+z h_z^2 .
+\end{equation}
+On the overlap of the two charts write
+\begin{equation}\label{change}
+ \lambda=c^2+d^2z,\qquad \lambda Z=e^2+u^2z,\qquad
+ \delta=cu+de,\qquad J=\delta^2/\lambda^2.
+\end{equation}
+The last equality follows by differentiating $Z$. In particular
+$\delta$ is a unit. Differentiating $q_z=J^2q_Z$ shows that
+$h_z^2=J^3 h_Z^2$. Hence
+\[
+ (A_z+J A_Z)^2=(z+Z/J)h_z^2
+              =\frac{(ce+duz)^2}{\delta^2}h_z^2,
+\]
+where the last equality follows by expanding $z\delta^2+\lambda^2 Z$.
+Since $C$ is reduced, we obtain
+\begin{equation}\label{coboundary}
+ A_z\,\dd z+A_Z\,\dd Z=\frac{ce+duz}{\delta}h_z\,\dd z.
+\end{equation}
+
+\subsection{The actual difference over the Witt ring}
+On each open choose the section lifts
+\[
+ \widetilde s_{i,z}=
+  (\widetilde a_i^{\,2}+\widetilde z\,\widetilde b_i^{\,2})
+    \widetilde\ell .
+\]
+A square is independent of the chosen lift of its argument because
+$4=0$. On overlaps the uniqueness in \eqref{ab} gives
+\[
+ a_i=c\bar a_i+e\bar b_i,\qquad b_i=d\bar a_i+u\bar b_i.
+\]
+Let $\widetilde\lambda$ be the transition of the lifted frames.
+Using any lifts of $c,d,e,u$, write the two errors
+\[
+ \widetilde\lambda-\widetilde c^{\,2}
+               -\widetilde d^{\,2}\widetilde z=2v,\qquad
+ \widetilde\lambda\widetilde Z-\widetilde e^{\,2}
+               -\widetilde u^{\,2}\widetilde z=2w
+\]
+with $v,w$ functions on $C$ under our module identification.
+Expanding the squares in the lifting ring gives the following
+coefficient in the first frame after division by $2$ and reduction,
+\begin{equation}\label{carry}
+ \frac{\widetilde s_{i,z}-\widetilde s_{i,Z}}{2\ell}
+  =(ce+duz)\bar a_i\bar b_i+v\bar a_i^2+w\bar b_i^2 .
+\end{equation}
+Here the left side means the coefficient in $\ell$ of the divided
+difference. Signs disappear on reduction. The last two coefficients
+$v,w$ are independent of $i$.
+
+Both vectors $(\bar a_i^2)$ and $(\bar b_i^2)$ lie in the span of
+$f,Df$, since $\bar b_i^2=\dd\bar f_i/\dd Z$ and
+$\bar a_i^2=\bar f_i+Z\bar b_i^2$. They are annihilated by $g$.
+Multiplying the formulas for $a_i,b_i$ also gives
+$h_z=\delta\sum_i g_i\bar a_i\bar b_i$. Thus contracting
+\eqref{carry} with $t$ gives precisely the right side of
+\eqref{coboundary}. The paired cocycle is the coboundary of the
+regular local forms $A_z\,\dd z$. It vanishes in $H^1(C,\omega)$
+for every $t$. By Serre duality $\xi=0$.
+
+Thus the local maps glue after changing the abstract lift as in
+Appendix~\ref{app:normal}. This proves \Cref{main}(1).\hfill$\square$
+
+\section{An obstruction in every odd characteristic}\label{sec:odd}
+Work over $k=\overline{\F}_p$, with $p$ odd, and write $W=W_2(k)$.
+We first construct a geometric example.
+
+\subsection{What the projection must preserve}
+We use the K3 surface $X$, its smooth lift $\cX/W$ and the liftable
+very ample class $H$ of Appendix~\ref{app:k3}. The sections of $H$
+lift and separate second jets. For a fixed divisor $D$ and all large
+$n$, the bundle $L_n=\OO_X(D+pnH)$ has a connection $\nabla$, yet
+no smooth integral $C\in|L_n|$ lifts as a divisor on $\cX$.
+
+To keep the obstruction after projection we will choose the section
+cutting out $C$ only after choosing the projection. At its critical
+points we prescribe the first jets of that section using $\nabla$.
+This will give a left inverse to the map from the normal bundle in $X$
+to the normal bundle in projective space.
+
+\subsection{A projection and its exceptional points}
+Choose four general sections of $\OO_X(H)$ defining
+$f:X\to\PP^3_k$. They have no common zero, by the four conditions
+at a varying point of a surface. The map is finite because $H$ is
+ample. The off-diagonal locus of ordered pairs with the same image
+has dimension at most one. Indeed pairs of distinct points vary in
+dimension four, and the incidence for a fixed pair
+has codimension three in the parameter space of sections, by
+independent evaluation at the two points. The dimension bound follows
+by projecting the incidence to that parameter space.
+The lifted sections give a morphism $\widetilde f:\cX\to\PP^3_W$.
+
+Consider the sequence
+\begin{equation}\label{KQ}
+ 0\longrightarrow K\longrightarrow f^*\Omega_{\PP^3}^1
+ \xrightarrow{\dd f^*} \Omega_X^1\longrightarrow Q\longrightarrow0.
+\end{equation}
+For a general choice the sheaf $Q$ is supported at finitely many
+points and has length one at each. Indeed, on affine target charts
+the first and second jets of the three coordinate functions can be
+specified freely by fixing a nonzero denominator. Differential rank
+zero has codimension six, and rank one has codimension two. At a
+rank-one point choose formal coordinates so that $f=(x,g,h)$ with
+$\dd g=\dd h=0$ at the point. In the completed local ring
+\[
+ Q=\big(k[[x,y]]/(g_y,h_y)\big)\dd y .
+\]
+Since $p$ is odd, the four coefficients $g_{xy},g_{yy},h_{xy},h_{yy}$
+at the point vary independently after fixing the first jet. The
+condition that their determinant vanish is one further equation.
+Thus the bad jets have codimension at least three, and a general map
+avoids them on a surface. These jet calculations use ordinary affine
+charts determined by nonzero coordinates and minors. Denote the
+finite reduced support of $Q$ by $Z$.
+
+\subsection{A smooth curve with prescribed first jets}
+Keep $f$ fixed and take $n$ large, so in particular
+$H^1(X,K\otimes L_n)=0$. Write $L=L_n$. At each $P\in Z$ prescribe
+a nonzero value of $s\in H^0(X,L)$ and impose
+\begin{equation}\label{jet}
+                         \nabla s(P)=0 .
+\end{equation}
+This fixes its first jet, since in a local frame the equation is
+$\dd s(P)=-s(P)\alpha(P)$ for the local connection form $\alpha$.
+Restriction to the fixed union $B$ of first infinitesimal neighborhoods
+is surjective for large $n$. The allowed sections form a nonempty
+affine space with direction $H^0(\II_B\otimes L)$.
+
+Outside $Z$ this direction separates first jets and values at pairs.
+Indeed choose $t$ with $\II_B(tH)$ generated by sections, use a section
+nonzero at the point or both points, and multiply by sections of the
+very ample $L(-tH)$. A singularity at a variable point imposes three
+conditions, and simultaneous vanishing at a pair identified by $f$
+imposes two. The parameter spaces of points and such pairs have
+dimensions two and at most one respectively. A nonempty open subset
+of the allowed sections therefore cuts out smooth curves avoiding
+all identified pairs. Take such an $s$ and put $C=V(s)$. It is
+connected since $H^1(X,L^{-1})=0$ by duality and Serre vanishing,
+hence integral. The restriction $i=f|_C$ is a closed immersion by
+separation of points and tangent directions, since $C$ avoids $Z$.
+
+\subsection{Splitting the normal map}
+Because $Q$ has length one at every point of its support,
+\eqref{jet} puts $\nabla s$ in the image sheaf of \eqref{KQ} tensored
+by $L$. The vanishing of $H^1(K\otimes L)$ therefore gives
+\[
+ \beta\in H^0(X,f^*\Omega_{\PP^3}^1\otimes L),\qquad
+ \dd f^*(\beta)=\nabla s .
+\]
+Along $C$ the right side equals $\dd s$. Thus $\beta|_C$ maps to
+zero in $\Omega_C^1\otimes L|_C$ and defines a section of
+$N_{C/\PP^3}^\vee\otimes L|_C$. Under the conormal map this
+section maps to $1$ in $N_{C/X}^\vee\otimes L|_C=\OO_C$, since the
+conormal generator given by a local equation maps to its differential.
+Consequently the natural map
+\begin{equation}\label{split}
+ N_{C/X}=L|_C\longrightarrow N_{C/\PP^3}
+\end{equation}
+has a left inverse. In particular it induces an injection on $H^1$.
+
+The obstruction to lifting $C$ as a divisor on the fixed $\cX$
+is nonzero by \eqref{pair}. By functoriality of normal differences
+(Appendix~\ref{app:normal}), its image under \eqref{split} is the
+obstruction to lifting $i$ in $\PP^3_W$. The injection just proved
+therefore gives the desired geometric example.
+
+\begin{remark}
+In characteristic two the coefficients $g_{yy}$ and $h_{yy}$ vanish
+identically. If $H$ also separates third jets, the general rank-one
+point has a cokernel of length two. Indeed $g_y,h_y$ belong to
+$k[[x,y^2]]$, where their linear terms in $x,y^2$ are independent
+for general jets, giving the ideal $(x,y^2)$. Thus \eqref{jet} alone
+does not give the needed vanishing in $Q$. Section~\ref{sec:two}
+explains why this construction cannot give a counterexample there.
+\end{remark}
+
+\section{Preserving the obstruction under descent}\label{sec:prime}
+We first descend a disjoint union. We then replace it by a single
+geometrically integral curve whose every lift induces a lift of the
+union over the same base. The same two steps will let us combine
+obstructions at different lengths in \Cref{sec:sharp}.
+
+\subsection{Separating conjugates}
+
+\begin{lemma}\label{disjoint}
+Let $T\subset\PP^3_{\overline{\F}_p}$ be a smooth integral curve.
+There is a smooth curve $Y\subset\PP^3_{\F_p}$ whose geometric
+components are disjoint projective translates of Frobenius conjugates
+of $T$, including a translate of $T$ itself. They can all be chosen
+disjoint from any fixed curve $U\subset\PP^3_{\F_p}$.
+\end{lemma}
+\begin{proof}
+Let $\varphi$ act by $p$-th powers on coordinates. Suppose $T$
+is defined over $\F_{p^m}$. For a large multiple $N$ of $m$ seek
+$g\in\GL_4(\F_{p^N})$ such that $gT$ misses $U$ and
+$\varphi^i(gT)$ for $1\le i\le\lfloor N/2\rfloor$. Applying
+Frobenius and reversing the two translates then gives all required
+disjointness.
+
+For each of the finitely many conjugates $T_j$ of $T$ the locus of
+$b\in\GL_4$ with $T\cap bT_j\ne\varnothing$ is a proper closed set.
+Indeed the incidence is proper over the group, and for fixed points
+of the two curves coincidence imposes three conditions while the
+points vary in dimension two. Choose a nonzero polynomial vanishing
+on this set. Substitute $b=g^{-1}\varphi^i(g)$ for the conjugate
+$T_j=\varphi^i(T)$ and clear denominators. The resulting polynomial
+is nonzero because this substitution defines a dominant morphism
+on $\GL_4$. Its differential is invertible, since the positive
+Frobenius power has zero differential and inversion is an isomorphism.
+Its degree is bounded by a fixed constant times $1+p^i$.
+
+Multiply these polynomials by $\det(g)$ and, if needed, by a nonzero
+polynomial vanishing when $gT$ meets $U$, obtained by the same
+incidence argument. The total degree is $O(N+p^{N/2})<p^N$ for
+large $N$. A nonzero polynomial of this degree cannot vanish on
+the entire grid over $\F_{p^N}$, by univariate interpolation in
+succession. The reduced union of the $N$ conjugates of the chosen
+$gT$ descends by Galois descent and is smooth by disjointness.
+\end{proof}
+
+\subsection{Recovering a divisor from a high twist}
+\begin{lemma}[Transfer at fixed length]\label{combine}
+Let $Y\subset\PP^3_{\F_p}$ be a smooth curve, possibly geometrically
+disconnected. There is a smooth geometrically integral space curve
+$C'$ over $\F_p$ such that any embedded lifting of $C'$ over a
+truncated mixed-characteristic discrete valuation ring, with arbitrary
+residue extension, induces an embedded lifting of $Y$ over the same ring.
+\end{lemma}
+\begin{proof}
+Take a smooth degree-$d$ surface $S$ containing $Y$ for $d$ large
+as in Appendix~\ref{app:bertini}. It is geometrically integral.
+With $H$ the hyperplane class, adjunction and the sequence
+\[
+ 0\to\OO_{\PP^3}(-4)\to\II_Y(d-4)\to\omega_S(-Y)\to0
+\]
+give $H^1(S,\OO_S(Y))=0$ by Serre vanishing for the fixed ideal
+and duality. Take a smooth $C'\in|nH+Y|$ for large $n$, again by
+Appendix~\ref{app:bertini}. The duals of $H^1(\OO_S(-C'))$ and
+$H^1(\OO_S(dH-C'))$ vanish by Serre vanishing for the twists
+$(n+d-4)H+Y$ and $(n-4)H+Y$. Thus $C'$ is geometrically connected,
+hence geometrically integral, and $H^1(\II_{C'}(d))=0$ by the ideal
+sequence for $C'$ in $S$.
+
+Suppose $C'$ lifts over $R/(\pi^a)$. Its ambient ideal is flat, so
+the kernel of reduction at each successive step is the ideal on the
+special fibre. The last vanishing lifts the degree-$d$ equation of
+$S$ through the lifted curve, giving a smooth lifted surface.
+The lifted curve is relative Cartier there. Indeed its ideal is flat
+and reduces to an invertible ideal, so a lifted local generator gives
+a surjection whose kernel reduces to zero by flatness. Subtracting
+$nH$ gives a lift of $\OO_S(Y)$. Since $H^1(\OO_S(Y))=0$, the
+section defining $Y$ lifts through each step. Its zero scheme is
+relative Cartier and flat by regularity on the special fibre. All
+vanishings used here persist under field extension.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \Cref{main}(2)]
+Apply \Cref{disjoint} to the example of \Cref{sec:odd}.
+An embedded lift of $Y$ over $W_2(\overline{\F}_p)$ would lift each
+component separately, since nilpotent thickening preserves open and
+closed decompositions. A projective coordinate change lifts by
+lifting an invertible matrix. This would lift the geometric example,
+a contradiction. Apply \Cref{combine} with $R=W(\overline{\F}_p)$
+and $a=2$.
+\end{proof}
+
+\section{Truncated ramified bases}\label{sec:sharp}
+Let $R$ be a mixed-characteristic discrete valuation ring with
+residue field $K$ of characteristic $p$, uniformizer $\pi$ and
+$e=v_\pi(p)$. Write $R_a=R/(\pi^a)$. We use the curve $U_p$ of
+\cite[Theorem~1]{incidence} and the fact that $(U_p)_K$ has no
+embedded lift over $R_{2e+1}$ (Appendix~\ref{app:incidence}).
+
+\subsection{The sharp bound in characteristic two}
+\begin{corollary}\label{sharp}
+There exists a smooth geometrically integral curve
+$C\subset\PP^3_{\F_2}$ with the following property. For every
+mixed-characteristic discrete valuation ring $R$ with residue field
+$K$ of characteristic two, uniformizer $\pi$ and $e=v_\pi(2)$,
+\[
+ C_K\text{ lifts in }\PP^3_{R/(\pi^a)}
+ \quad\Longleftrightarrow\quad 1\le a\le 2e
+ \qquad(a\ge1).
+\]
+In particular $C$ lifts modulo four and has no lift modulo eight.
+\end{corollary}
+\begin{proof}
+Take $C=U_2$. The obstruction at length $2e+1$ rules out all $a\ge 2e+1$
+by reduction. By \Cref{main}(1), $U_2$ lifts over $\Z/4\Z$.
+For $a\le2e$, the equality $v_\pi(4)=2e$ gives a map
+$\Z/4\Z\to R_a$, so base change supplies the required lift.
+\end{proof}
+
+\subsection{Two obstructions on the same curve}
+\begin{corollary}\label{both}
+For every odd prime $p$ there exists a smooth geometrically integral
+space curve over $\F_p$ with no embedded lift over
+$W_2(\overline{\F}_p)$ after base change, hence none over $\Z/p^2\Z$.
+For every $R$ as above it also admits no embedded lift over
+$R_{2e+1}$ after extension to $K$. Its Hilbert point lies outside
+the closure of the characteristic-zero fibre, so it admits no
+embedded specialization from characteristic zero even after field
+extension and with arbitrary ramification.
+\end{corollary}
+\begin{proof}
+In \Cref{disjoint} take $U=U_p$ and take $T$ from \Cref{sec:odd}.
+Apply \Cref{combine} to $U_p\sqcup Y$. Each summand is open and closed,
+so any lift of the union lifts both summands. A lift over
+$W_2(\overline{\F}_p)$ would lift $Y_{\overline{\F}_p}$, which was
+excluded in \Cref{sec:prime}. A lift over $R_{2e+1}$ would lift
+$(U_p)_K$. Finally, the DVR criterion of \cite[Proposition~3]{incidence}
+turns any characteristic-zero specialization into just such a lift
+by truncation. The Hilbert point is unchanged under field extension,
+so the conclusion persists by \cite[Corollary~2 and its proof]{incidence}.
+\end{proof}
+
+
+\appendix
+\section{Background on first-order lifting}
+\subsection{Normal differences and changes of gluing}\label{app:normal}
+We recall the obstruction calculation for the immersion
+$i:C\hookrightarrow\PP^3_k$ of \Cref{sec:two}, with $L=i^*\OO(1)$.
+Choose a smooth abstract lift $\widetilde C$ and a lift $\widetilde L$
+over $W_2(k)$. These exist by the vanishing of $H^2(T_C)$ and
+$H^2(\OO_C)$. Multiplication by $2$ identifies the reduction of
+any flat module with its submodule of multiples of $2$. Division
+by $2$ followed by reduction will always mean the inverse of this
+module identification.
+
+Let the local section lifts define maps to $\PP^3$.
+Their differences divided by $2$ are derivations along $i$.
+For example, on $s_0\ne0$, the first-order difference of $s_j/s_0$
+is $(\delta s_j-(s_j/s_0)\delta s_0)/s_0$. This gives the Euler
+map used in \Cref{sec:two}. Suppose their normal class $\xi$ vanishes.
+
+The class in $H^1(i^*T_{\PP^3})$ of the local map differences now
+comes from $H^1(T_C)$ by the normal sequence. Represent a preimage
+by a \v{C}ech cocycle $\tau_{ij}$ on the affine cover. The map
+differences therefore equal $\dd i(\tau_{ij})$ up to a coboundary
+in $i^*T_{\PP^3}$. Correct the local maps by the corresponding
+zero-cochain. On functions this adds twice a derivation along the
+special-fibre map. This is a ring map because the ideal is square-zero.
+Now change the source gluing maps by $1+2\tau_{ij}$ in the same
+sense. These satisfy the cocycle condition because $4=0$, and the
+corrected maps agree for these gluings.
+
+The resulting morphism is a closed immersion. Over an affine target
+open the inverse image is affine by invariance of affineness under
+nilpotent thickenings \cite[Tag 06AD]{Stacks}. The ring map is
+surjective modulo $2$, hence surjective by lifting successively the
+residue and the remaining multiple of $2$.
+
+For \Cref{sec:odd}, let $C$ be a smooth divisor on a smooth surface
+$X$, and suppose a map $f:X\to\PP^3$ restricting to a closed immersion
+$i$ on $C$ lifts to $\widetilde f$ on a fixed smooth lift $\cX/W_2(k)$.
+Locally lift the Cartier equations
+and take the differences of the resulting lifts on overlaps, divided
+by $p$. These normal differences form a cocycle. Its class vanishes
+exactly when the local lifts can be corrected to agree, since a
+local normal section changes the lift by adding $p$ times a lift of
+its value on each equation. This description also works for a regular
+immersion with several equations, using local regular sequences.
+
+Map the local lifts by $\widetilde f$ into target opens inducing the
+chosen opens of $C$. They are closed immersions there, by reduction
+and nilpotence as above. On a target ideal element
+the new difference is obtained by pulling the element back under
+the same $\widetilde f$ before taking the difference. This is the map on normal bundles induced by $f$.
+
+\subsection{Squares in an étale coordinate}\label{app:square}
+Let $z$ be an étale parameter on a smooth curve over a perfect field
+$k$ of characteristic two and put $D=\dd/\dd z$.
+Each regular function $r$ on a parameter open has a unique expression
+\[
+ r=a^2+z b^2
+\]
+with $a,b$ regular. Indeed on each component the function field $K$
+has basis $1,z$ over $K^2$. The degrees of $K/k(z)$ and $K^2/k(z^2)$
+agree, $k$ is perfect and $\dd z\ne0$. Thus $[K:K^2]=2$ and $z$
+is not a square. Now $b^2=Dr$ and $a^2=r+zDr$ are regular, so their
+roots in $K$ are regular by normality. In particular $D^2=0$ and the
+kernel of $D$ consists of regular squares.
+
+\section{Geometric inputs}
+\subsection{The K3 example of Bragg}\label{app:k3}
+Let $k=\overline{\F}_p$ for $p$ odd and $W=W_2(k)$.
+Let $X$ be the Kummer surface of the product of two supersingular
+elliptic curves. This is a supersingular K3 surface of Artin invariant
+one \cite[Corollary 7.14]{Ogus}. Its Picard lattice has rank $22$
+and discriminant $-p^2$. Choose a divisor $D$ whose class modulo $p$
+is nonzero and belongs to the radical of the intersection pairing
+modulo $p$. Such a class exists by the discriminant.
+
+Fix a smooth lift $\cX$ of $X$ over $W$, which exists by
+\cite[Proposition 1.1 and Corollary 1.2]{Deligne}. Take a sufficiently
+large $p$-divisible multiple $H$ of a very ample divisor. It lifts
+to $\cX$, since the obstruction homomorphism on line bundles for the
+square-zero thickening has values in $H^2(X,\OO_X)$, killed by $p$.
+We take $H$ sufficiently positive that $H^1(X,\OO_X(H))=0$, so all
+its sections lift. We also require separation of second jets at each
+point and of values at any two distinct points. This holds uniformly
+for high powers by Serre vanishing on the universal families of
+subschemes of length at most six.
+
+Put $L_n=\OO_X(D+pnH)$. For every sufficiently large $n$ there is
+a smooth integral member of $|L_n|$ by Bertini and connectedness.
+For any such member $C$ the class of $C$ is nonzero modulo $p$ and
+$C\cdot E$ is divisible by $p$ for every curve $E$ on $X$. Bragg's
+theorem \cite[Theorem 1.4 and Example 1.6]{Bragg} gives
+\begin{equation}\label{pair}
+ c_1^{\mathrm H}(L_n)=0\ \text{in }H^1(X,\Omega^1_X),\qquad
+ (X,C)\ \text{does not lift over }W .
+\end{equation}
+The first conclusion supplies a connection
+$\nabla:L_n\to\Omega_X^1\otimes L_n$. Indeed the logarithmic
+differentials of the transition functions are a coboundary,
+so the local connection forms exist. No flatness of this connection
+is required. The second conclusion concerns every smooth integral
+member, including the one chosen in \Cref{sec:odd}.
+
+\subsection{Bertini over finite fields}\label{app:bertini}
+We recall the two existence results used in \Cref{combine}.
+For a smooth curve in $\PP^3$ over a finite field, there are smooth
+containing surfaces of arbitrarily large degree
+\cite[Corollary 1.4]{Gunther}. On such a smooth surface, if $H$ is
+the hyperplane class and $Y$ is a fixed divisor, one can take a
+smooth member of $|nH+Y|$ with $n$ arbitrarily large
+\cite[Theorem 1.2]{Wang}. These statements provide the surface and
+the moving divisor separately. The cohomology vanishings needed for
+recovery are checked in the proof of \Cref{combine}.
+
+\subsection{The finite calculation in the companion paper}\label{app:incidence}
+We isolate the input from \cite[\S\S3--4]{incidence}. For each $p$ let
+$U_p\subset\PP^3_{\F_p}$ be the curve constructed there. If $R$ is a
+mixed-characteristic discrete valuation ring with residue field $K$
+of characteristic $p$, put $R_a=R/(\pi^a)$ and $e=v_\pi(p)$. Then
+\[
+                  (U_p)_K\text{ has no embedded lift over }R_{2e+1}.
+\]
+This assertion uses the proof of the companion theorem. Merely knowing
+that there is no lift to characteristic zero would not specify a length.
+
+Indeed, \cite[\S4.3]{incidence} recovers from such a lift a surface and
+a lift of the difference of two divisor classes over $R_{2e+1}$.
+The finite separable extension used to split the labels leaves $e$
+unchanged. Theorem~6 of \cite{incidence}, with $r=e$, recovers the
+two divisors separately over $R_{e+1}$. Their incidences force $p=0$
+there by \cite[\S4.4]{incidence}, whereas $v_\pi(p)=e$.
+
+\begin{thebibliography}{Bragg}
+\bibitem[EH]{EH}
+Ph.~Ellia and R.~Hartshorne,
+\emph{Smooth specializations of space curves: questions and examples},
+in F.~Van Oystaeyen (ed.), \emph{Commutative Algebra and Algebraic
+Geometry}, Lecture Notes in Pure and Applied Mathematics \textbf{206},
+Marcel Dekker, New York (1999), 53--79.
+\href{https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75}{Section 3, p.~75}.
+\bibitem[R]{incidence}
+M.~Rambaud, \emph{Smooth space curves with no embedded lifting to
+characteristic zero}, 16 December 2026.
+\href{https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/tree/78409bd6748f5294c13b2ba642c93fecb261bd3c}{Companion paper and Lean proof, revision \texttt{78409bd}.}
+\bibitem[Br]{Bragg}
+D.~Bragg, \emph{On the logarithmic Hodge-de Rham spectral sequence
+for curves on K3 surfaces},
+\href{https://arxiv.org/abs/2505.12139v2}{arXiv:2505.12139v2} (2025).
+\bibitem[Og]{Ogus}
+A.~Ogus, \emph{Supersingular K3 crystals},
+Ast\'erisque \textbf{64} (1979), 3--86,
+\href{https://www.numdam.org/article/AST_1979__64__3_0.pdf\#page=80}{Corollary 7.14}.
+\bibitem[De]{Deligne}
+P.~Deligne, r\'edig\'e par L.~Illusie, \emph{Rel\`evement des surfaces
+K3 en caract\'eristique nulle}, Lecture Notes in Mathematics
+\textbf{868} (1981), 58--79,
+\href{https://publications.ias.edu/sites/default/files/Number36.pdf}{Corollary 1.2}.
+\bibitem[Gu]{Gunther}
+J.~Gunther, \emph{Random hypersurfaces and embedding curves in surfaces
+over finite fields}, \href{https://arxiv.org/abs/1510.04733v2}{arXiv:1510.04733v2}.
+\bibitem[Wa]{Wang}
+X.~Wang, \emph{Smoothing of 1-cycles over finite fields},
+\href{https://arxiv.org/abs/2210.12013}{arXiv:2210.12013}.
+\bibitem[St]{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/06AD}{Tag 06AD}.
+\end{thebibliography}
+\end{document}

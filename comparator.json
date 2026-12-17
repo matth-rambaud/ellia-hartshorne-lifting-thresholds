@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "HartshorneC.embedded_lifting_thresholds"
+    "HartshorneC.smooth_lift_mod_four",
+    "HartshorneC.finite_witt_lengths"
   ],
   "permitted_axioms": [
     "propext",

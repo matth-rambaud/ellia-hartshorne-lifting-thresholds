@@ -1,5 +1,6 @@
 module
 
+public import StacksFrontier.AlgebraicGeometry.ImmersionEvaluationSurjective.Basic
 public import HartshorneC.IncidencePrimeCurveChartRank
 public import HartshorneC.IncidencePrimeCurveBlend
 public import HartshorneC.FullPrimeCurveDifferentialFrames

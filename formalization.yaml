@@ -24,7 +24,7 @@ sources:
     authors: [Matthieu Rambaud]
     type: other
     id: "https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/pdf/embedded_lift_modp2.pdf"
-    location: "17 December 2026, Corollary 2 (Exact lengths over the prime fields)"
+    location: "18 December 2026, Corollary 2 (Exact lengths over the prime fields)"
     relationship: formalizes
     note: >-
       The odd-prime argument in the paper uses a K3 surface and Bragg's theorem.
@@ -34,7 +34,7 @@ sources:
     authors: [Matthieu Rambaud]
     type: other
     id: "https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/blob/78409bd6748f5294c13b2ba642c93fecb261bd3c/pdf/ellia_hartshorne_C.pdf"
-    location: "16 December 2026, Theorem 1, Corollary 2 and sections 3–4"
+    location: "16 December 2026, Corollary 2, Theorem 6 and sections 3–4"
     relationship: adapts
     note: >-
       The companion paper already gives prime-field examples in every

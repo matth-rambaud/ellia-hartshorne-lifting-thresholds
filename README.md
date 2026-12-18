@@ -1,6 +1,6 @@
 # Embedded lifting of smooth space curves over finite Witt rings
 
-Matthieu Rambaud (heavily AI-assisted) · 17 December 2026
+Matthieu Rambaud (heavily AI-assisted) · 18 December 2026
 
 [Paper (PDF)](https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/pdf/embedded_lift_modp2.pdf) · [LaTeX source](https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/pdf/embedded_lift_modp2.tex) · [Lean statements](Challenge.lean) · [Proofs](Solution.lean)
 
@@ -36,16 +36,16 @@ In both declarations the special fibre recovers the given closed immersion by a 
 
 ## How this relates to Conjecture C
 
-[Theorem 1 of the companion paper](https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/blob/78409bd6748f5294c13b2ba642c93fecb261bd3c/pdf/ellia_hartshorne_C.pdf) already gives a smooth geometrically integral curve $U_p$ over each prime field. Its Hilbert point lies outside the closure of the characteristic-zero fibre. This rules out every embedded lift to characteristic zero, with arbitrary ramification and after any field extension.
+[Corollary 2 of the companion paper](https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/blob/78409bd6748f5294c13b2ba642c93fecb261bd3c/pdf/ellia_hartshorne_C.pdf) gives a smooth geometrically integral curve $U_p$ over each prime field with no embedded lift over any characteristic-zero local domain, even after extending the residue field.
 
-**From characteristic zero to finite length.** On a neighborhood of that point over $\mathbf Z_{(p)}$, some power $p^m$ vanishes. This rules out a lift modulo $p^{m+1}$ but leaves the first failure undetermined. The incidence argument in the proof gives a specific obstruction at length $2e+1$ for a discrete valuation ring with ramification index $e$.
+**The finite step we reuse.** The companion construction recovers the difference of two divisors from a hypothetical lift. Separating them over a discrete valuation ring of ramification index $e$ takes a lift at length $2e+1$ to lines at length $e+1$. The incidence equations force $p=0$ there, a contradiction. For $e=1$ this excludes lifting modulo $p^3$ and leaves the question modulo $p^2$ open.
 
-**In the other direction.** Failure modulo $p^2$ rules out a lift over $\mathbf Z_p$ by reduction. The same deduction fails for arbitrary ramification. When $e\ge 2$, the quotient by the square of a uniformizer is an $\mathbf F_p$-algebra, so every prime-field example lifts to it. For a simple illustration on a parameter scheme, $x^2=p$ has a solution in $\mathbf Z_p[\sqrt p]$ and none modulo $p^2$.
+**In the other direction.** Failure modulo $p^2$ rules out a lift over $\mathbf Z_p$ by reduction. The same deduction fails for arbitrary ramification. When $e\ge 2$, the quotient by the square of a uniformizer is an $\mathbf F_p$-algebra, so every prime-field example lifts to it. For example, the equation $x^2=p$ has a solution in $\mathbf Z_p[\sqrt p]$ and none modulo $p^2$.
 
 - **At two**, the new universal lifting argument combines with the companion incidence obstruction on the same curve $U_2$. Corollary 7 gives the sharp cutoff $2e$ for truncated ramified bases.
-- **At odd primes**, the earlier calculation excludes length three when $e=1$. The length-two obstruction comes from a separate projection and splitting argument on a different curve. We make no claim about lifting $U_p$ modulo $p^2$. Corollary 8 of the paper combines the constructions to give one curve with both obstructions, strengthening the earlier existence result.
+- **At odd primes**, the earlier calculation excludes length three when $e=1$. The length-two obstruction comes from a separate projection and splitting argument on a different curve. The transfer in Lemma 6 recovers a single effective divisor by lifting its defining section over the same ring. This preserves the obstruction at length two. We make no claim about lifting $U_p$ modulo $p^2$. Corollary 8 of the paper combines the constructions to give one curve with both obstructions, strengthening the earlier existence result.
 
-The two selected Lean declarations cover Corollary 2. The paper also treats perfect fields in characteristic two and the odd-prime obstruction over the algebraic closure.
+Appendix B.4 passes directly from the ramified obstruction to arbitrary characteristic-zero local domains by Noetherian approximation. This step is needed only for the last conclusion of Corollary 8. The two selected Lean declarations cover Corollary 2. The paper also treats perfect fields in characteristic two and the odd-prime obstruction over the algebraic closure.
 
 ## Proof guide
 

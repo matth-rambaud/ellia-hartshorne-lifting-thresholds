@@ -28,7 +28,7 @@
 \setlength{\emergencystretch}{1.2em}
 \title{Embedded lifting of smooth space curves over finite Witt rings}
 \author{Matthieu Rambaud (heavily AI-assisted)}
-\date{17 December 2026}
+\date{18 December 2026}
 \begin{document}
 \begin{center}
 {\LARGE Embedded lifting of smooth space curves\\[3pt]over finite Witt rings\par}
@@ -37,12 +37,12 @@
 \smallskip
 Matthieu Rambaud (heavily AI-assisted)\par
 \smallskip
-17 December 2026
+18 December 2026
 \end{center}
 
 \section{How far does the embedding lift?}
 \subsection{From characteristic zero to finite length}
-The companion paper \cite[Theorem~1 and Corollary~2]{incidence} proves
+The companion paper \cite[Corollary~2]{incidence} proves
 Conjecture~C of Ellia and Hartshorne \cite[p.~75]{EH}. For each prime
 $p$ it already gives a smooth geometrically integral curve in
 $\PP^3_{\F_p}$ whose embedding does not lift to characteristic zero,
@@ -101,59 +101,67 @@ and \Cref{sharp} below excludes length three for the incidence example
 of \cite[\S4]{incidence}.
 \end{proof}
 
-\subsection{Comparison with Theorem 1 of the companion paper}
-\paragraph{What follows formally.}
-Let $H$ be the Hilbert scheme over $\Z_{(p)}$ for the Hilbert
-polynomial of a prime-field curve $C$ and put $x=[C]$. If
-$x\notin\overline{|H_{\mathbf Q}|}$ as in \cite[Theorem~1]{incidence},
-choose an affine neighborhood $\operatorname{Spec}A$ of $x$ disjoint
-from the generic fibre. Then $A[1/p]=0$, so $p^m=0$ in $A$ for some
-$m$. The classifying map of any lift over a local Artinian ring
-with special point $x$ factors through this neighborhood. Thus
-there is no lift over $\Z/p^{m+1}\Z$, or even over $R/(\pi^{me+1})$
-for a mixed-characteristic discrete valuation ring $R$ with
-uniformizer $\pi$ and $e=v_\pi(p)$. The theorem alone gives no value
-of $m$. Indeed, the characteristic-two example lifts modulo
-four by \Cref{main}(1).
+\subsection{Comparison with the direct proof of Conjecture C}
+Write $U_p$ for the curve of \cite[Corollary~2]{incidence}. The key
+input here is a finite step in its construction. On a smooth surface
+$S$, two families of lines $A,B$ encode incidences that force $p=0$.
+The curve $U_p$ belongs to $|nH+A-B|$, with $H$ a hyperplane section.
+Let $R$ be a mixed-characteristic discrete valuation ring with
+uniformizer $\pi$, residue field $K$ of characteristic $p$, and
+$e=v_\pi(p)$. Write $R_a=R/(\pi^a)$. A lift of $(U_p)_K$ over
+$R_{2e+1}$ would recover the surface and the class of $A-B$ there.
+The recovery theorem of \cite[Theorem~6]{incidence} then gives
+separate lifts of $A$ and $B$ over $R_{e+1}$. Their incidences force
+$p=0$ in $R_{e+1}$, contradicting $v_\pi(p)=e$
+(Appendix~\ref{app:incidence}).
 
-\paragraph{What reduction can detect.}
-Failure modulo $p^2$ rules out a lift over $\Z_p$ by reduction.
-For $e\ge2$, however, $R/(\pi^2)$ is an $\F_p$-algebra, so every
-prime-field curve lifts there by base change. The elementary equation
-$x^2=p$ illustrates the issue. Its special solution $x=0$ lifts to
-$\Z_p[\sqrt p]$, but any lift of zero modulo $p^2$ has square zero.
-This example concerns a parameter scheme. It explains why one cannot
-deduce the arbitrary-ramification assertion by reduction alone.
+For $R=\Z_p$, separating the two divisors uses a lift modulo
+$p^3$ to obtain lines modulo $p^2$. A lift modulo $p^2$ alone does not meet the
+hypothesis of that recovery theorem. The special lines themselves
+give no contradiction since $p=0$ in $\F_p$. Conversely, failure
+modulo $p^2$ rules out a lift over $\Z_p$ by reduction, but for
+$e\ge2$ every prime-field curve lifts over $R_2$ by base change
+from $\F_p$. For example, the equation $x^2=p$ has a solution in
+$\Z_p[\sqrt p]$ although every lift of its special solution $0$
+modulo $p^2$ has square zero.
 
-\paragraph{Which examples and arguments are shared.}
-Write $U_p$ for the curve of \cite[Theorem~1]{incidence}.
-The incidence calculation in its \emph{proof} excludes lifts of
-$U_p$ over $R/(\pi^{2e+1})$ (Appendix~\ref{app:incidence}).
-For $p=2$ we determine the exact bound for that very curve by adding
-a universal lifting argument independent of incidences (\Cref{sharp}).
-For odd $p$ and $e=1$ it excludes length three.
-We obtain failure at length two by a separate construction in
-\Cref{sec:odd,sec:prime}. We leave open here whether $U_p$ itself
-lifts modulo $p^2$ for odd $p$. Finally \Cref{both} strengthens the
-existence assertion of \cite[Theorem~1]{incidence} in odd characteristic
-by imposing both obstructions on one new curve.
+\subsection{Two direct arguments for Corollary 2}
+\paragraph{Characteristic two.}
+We keep $U_2$ for the obstruction modulo eight. To show that the
+bound is sharp we prove a positive result for \emph{every} smooth
+space curve. Pair the normal obstruction with a dual normal section.
+The four coordinates and the dual section give two pairs of rows.
+Their complementary minors produce a quadratic differential whose
+local square decomposition makes the paired cocycle a coboundary
+(\Cref{sec:two}). This calculation is independent of the line
+configuration. Base change then gives the exact bound $2e$ for
+$U_2$ over ramified truncations (\Cref{sharp}).
 
-\subsection{Proof and formalization}
-In characteristic two, the four projective coordinates and a dual
-normal section give two pairs of rows. Their complementary minors
-produce a quadratic differential. Taking local square roots gives
-a primitive for every Serre dual pairing with the obstruction
-(\Cref{sec:two}).
+\paragraph{Odd characteristic.}
+We change the construction. On a liftable surface $X$ we choose
+a divisor $C$ whose line bundle has a connection, but for which the
+pair $(X,C)$ cannot lift over $W_2$. We use the connection to prescribe
+first jets at the critical points of a projection to $\PP^3$.
+The map $N_{C/X}\to N_{C/\PP^3}$ then has a left inverse, so it
+is injective on $H^1$ and preserves the obstruction (\Cref{sec:odd}).
 
-For odd $p$ we start with a surface and a divisor that cannot lift
-together over $W_2$. The divisor line bundle has a connection. We choose a
-projection and prescribe first jets so that the normal map splits.
-The obstruction on the surface then survives in projective space
-(\Cref{sec:odd}). The passage to a geometrically integral curve over
-$\F_p$ must preserve this particular obstruction at length two.
-\Cref{sec:prime} gives a transfer argument that works at every finite
-length.
+The passage to the prime field reuses the high twist in the companion
+construction with one crucial change. After separating conjugates,
+we put their union $Y$ on a smooth surface $S$ and take a smooth
+curve in $|nH+Y|$. Subtracting $nH$ recovers a single effective
+divisor class. Vanishing of $H^1(S,\OO_S(Y))$ lifts its defining
+section over the \emph{same} ring (\Cref{combine}). No separation
+of a difference of divisors is needed. This preserves the obstruction
+modulo $p^2$ and leaves open whether $U_p$ itself lifts modulo $p^2$
+for odd $p$.
 
+\paragraph{What is strengthened.}
+For odd $p$, choose $Y$ disjoint from $U_p$. Transferring
+$U_p\sqcup Y$ gives one new curve with both obstructions (\Cref{both}). This strengthens the
+existence assertion of \cite[Corollary~2]{incidence}. Only this last conclusion uses Noetherian approximation
+(Appendix~\ref{app:approx}).
+
+\paragraph{Formalization.}
 Both statements of \Cref{lengths} are formalized in
 \href{https://github.com/matth-rambaud/ellia-hartshorne-lifting-thresholds/blob/main/Solution.lean}{\texttt{Solution.lean}}
 in the namespace \texttt{HartshorneC}. The first is
@@ -540,7 +548,7 @@ and $a=2$.
 Let $R$ be a mixed-characteristic discrete valuation ring with
 residue field $K$ of characteristic $p$, uniformizer $\pi$ and
 $e=v_\pi(p)$. Write $R_a=R/(\pi^a)$. We use the curve $U_p$ of
-\cite[Theorem~1]{incidence} and the fact that $(U_p)_K$ has no
+\cite[Corollary~2]{incidence} and the fact that $(U_p)_K$ has no
 embedded lift over $R_{2e+1}$ (Appendix~\ref{app:incidence}).
 
 \subsection{The sharp bound in characteristic two}
@@ -569,10 +577,10 @@ For every odd prime $p$ there exists a smooth geometrically integral
 space curve over $\F_p$ with no embedded lift over
 $W_2(\overline{\F}_p)$ after base change, hence none over $\Z/p^2\Z$.
 For every $R$ as above it also admits no embedded lift over
-$R_{2e+1}$ after extension to $K$. Its Hilbert point lies outside
-the closure of the characteristic-zero fibre, so it admits no
-embedded specialization from characteristic zero even after field
-extension and with arbitrary ramification.
+$R_{2e+1}$ after extension to $K$. After any extension of the ground
+field, the embedding admits no flat lift over any characteristic-zero
+local domain with that residue field. In particular it admits no
+embedded specialization from characteristic zero over an integral base.
 \end{corollary}
 \begin{proof}
 In \Cref{disjoint} take $U=U_p$ and take $T$ from \Cref{sec:odd}.
@@ -580,10 +588,10 @@ Apply \Cref{combine} to $U_p\sqcup Y$. Each summand is open and closed,
 so any lift of the union lifts both summands. A lift over
 $W_2(\overline{\F}_p)$ would lift $Y_{\overline{\F}_p}$, which was
 excluded in \Cref{sec:prime}. A lift over $R_{2e+1}$ would lift
-$(U_p)_K$. Finally, the DVR criterion of \cite[Proposition~3]{incidence}
-turns any characteristic-zero specialization into just such a lift
-by truncation. The Hilbert point is unchanged under field extension,
-so the conclusion persists by \cite[Corollary~2 and its proof]{incidence}.
+$(U_p)_K$, contradicting Appendix~\ref{app:incidence}. Apply
+Appendix~\ref{app:approx} to this last obstruction. A family over
+an integral base would give such a local lift by restricting to the
+local ring at the specified point.
 \end{proof}
 
 
@@ -670,9 +678,13 @@ to $\cX$, since the obstruction homomorphism on line bundles for the
 square-zero thickening has values in $H^2(X,\OO_X)$, killed by $p$.
 We take $H$ sufficiently positive that $H^1(X,\OO_X(H))=0$, so all
 its sections lift. We also require separation of second jets at each
-point and of values at any two distinct points. This holds uniformly
-for high powers by Serre vanishing on the universal families of
-subschemes of length at most six.
+point and of values at any two distinct points. To see this directly, embed $X$
+by the original very ample divisor and take $H$ to be a multiple of
+degree $m\ge2$. On a chart $x_0\ne0$ the affine coordinate differences
+from a given point generate its maximal ideal. Their monomials of
+degree at most two span the quotient by its cube. Homogenizing to
+degree $m$ with $x_0$ supplies all second jets. Powers of linear
+forms separating two points supply independent values there.
 
 Put $L_n=\OO_X(D+pnH)$. For every sufficiently large $n$ there is
 a smooth integral member of $|L_n|$ by Bertini and connectedness.
@@ -702,24 +714,48 @@ the moving divisor separately. The cohomology vanishings needed for
 recovery are checked in the proof of \Cref{combine}.
 
 \subsection{The finite calculation in the companion paper}\label{app:incidence}
-We isolate the input from \cite[\S\S3--4]{incidence}. For each $p$ let
-$U_p\subset\PP^3_{\F_p}$ be the curve constructed there. If $R$ is a
-mixed-characteristic discrete valuation ring with residue field $K$
-of characteristic $p$, put $R_a=R/(\pi^a)$ and $e=v_\pi(p)$. Then
-\[
-                  (U_p)_K\text{ has no embedded lift over }R_{2e+1}.
-\]
-This assertion uses the proof of the companion theorem. Merely knowing
-that there is no lift to characteristic zero would not specify a length.
+For the curve $U_p$ of \cite[\S4]{incidence}, suppose $(U_p)_K$
+lifts over $R_{2e+1}$. The vanishing for the ideal of $U_p$ lifts
+the equation of its containing surface. Subtracting $nH$ from the
+lifted curve gives a lift of $\OO_S(A-B)$
+\cite[\S4.3]{incidence}. A finite unramified extension splits the
+labels without changing $e$. Apply \cite[Theorem~6]{incidence}
+with $r=e$. Over $R_{e+1}$ the recovered divisors split into lines
+within each family, and the crossings lift to intersection sections
+\cite[\S4.4]{incidence}. The incidence equations give $p=0$ there,
+contrary to $v_\pi(p)=e$.
 
-Indeed, \cite[\S4.3]{incidence} recovers from such a lift a surface and
-a lift of the difference of two divisor classes over $R_{2e+1}$.
-The finite separable extension used to split the labels leaves $e$
-unchanged. Theorem~6 of \cite{incidence}, with $r=e$, recovers the
-two divisors separately over $R_{e+1}$. Their incidences force $p=0$
-there by \cite[\S4.4]{incidence}, whereas $v_\pi(p)=e$.
+\subsection{From truncated rings to arbitrary local domains}\label{app:approx}
+Let $D\subset\PP^3_{\F_p}$ be a closed curve. Suppose that for every
+mixed-characteristic discrete valuation ring $R$ as in
+\Cref{sec:sharp}, the curve $D_K$ has no embedded lift over
+$R_{2e+1}$. We give the direct reduction used in \Cref{both}.
 
-\begin{thebibliography}{Bragg}
+Suppose a flat closed subscheme of $\PP^3_B$ lifts $D_L$, where
+$B$ is a characteristic-zero local domain with residue field $L$
+of characteristic $p$. The family is of finite type and flat over
+an integral base, hence locally of finite presentation
+\cite[Tag~05IN]{Stacks}. It is quasi-compact and separated, hence
+of finite presentation. Write $B$ as the filtered union of its
+finitely generated $\Z$-subalgebras. The family and its map to
+projective space descend to one such subalgebra $A$. Enlarging $A$
+makes the map a closed immersion and the family flat over $A$
+\cite[Tags~01ZM, 01ZP, 04AI]{Stacks}.
+
+Put $\mathfrak q=\ker(A\to L)$. The fibre at $\mathfrak q$ equals
+$D_{\kappa(\mathfrak q)}$ as a closed subscheme, since the ideals
+agree after the faithfully flat extension $\kappa(\mathfrak q)\to L$.
+Thus we need no surjection $A\to L$. The Noetherian domain $A$ has
+characteristic zero. Realize the specialization
+$(0)\leadsto\mathfrak q$ in $\operatorname{Spec}A$ by a discrete
+valuation ring $R$ \cite[Tag~054F]{Stacks}. Its residue field $K$
+may extend $\kappa(\mathfrak q)$. Pulling back the family and reducing
+modulo $\pi^{2e+1}$ now gives precisely the forbidden lift of $D_K$.
+
+\begingroup
+\small
+\begin{thebibliography}{Wa}
+\setlength{\itemsep}{2pt}\raggedright
 \bibitem[EH]{EH}
 Ph.~Ellia and R.~Hartshorne,
 \emph{Smooth specializations of space curves: questions and examples},
@@ -752,6 +788,12 @@ X.~Wang, \emph{Smoothing of 1-cycles over finite fields},
 \href{https://arxiv.org/abs/2210.12013}{arXiv:2210.12013}.
 \bibitem[St]{Stacks}
 The Stacks Project Authors, \emph{The Stacks Project},
-\href{https://stacks.math.columbia.edu/tag/06AD}{Tag 06AD}.
+Tags \href{https://stacks.math.columbia.edu/tag/06AD}{06AD},
+\href{https://stacks.math.columbia.edu/tag/05IN}{05IN},
+\href{https://stacks.math.columbia.edu/tag/01ZM}{01ZM},
+\href{https://stacks.math.columbia.edu/tag/01ZP}{01ZP},
+\href{https://stacks.math.columbia.edu/tag/04AI}{04AI},
+\href{https://stacks.math.columbia.edu/tag/054F}{054F}.
 \end{thebibliography}
+\endgroup
 \end{document}
